@@ -40,6 +40,15 @@ function HeroArt() {
   </div>;
 }
 
+const completedTasks = [
+  ['Recorded the Bandra West pickup and the crew update.', 'Assigned the ambulance and shared the case with the hospital-matching bot.'],
+  ['Checked facilities against the critical care request.', 'Ruled out a closer facility with no receiving capacity.', 'Recorded acceptance from Harbour Medical Centre.'],
+  ['Compared travel times to the accepted hospital.', 'Shared the selected route with the ambulance crew.', 'Sent the 12-minute ETA to the receiving team.'],
+  ['Sent arrival and handover details to reception.', 'Asked critical care to prepare the room.', 'Alerted the on-call specialist and recorded team acknowledgements.'],
+  ['Confirmed the critical care room was ready.', 'Recorded that the on-call specialist was ready.', 'Confirmed blood availability with the blood bank.'],
+  ['Recorded the ambulance arrival.', 'Received the hospital team’s handover acknowledgement.', 'Sent the family an arrival update.']
+];
+
 const caseChanges = [
   ['Crew update received', 'Ambulance assigned', 'Dispatch opened the case.'],
   ['Hospital accepted', 'Harbour Medical Centre', 'The receiving team accepted the case.'],
@@ -54,6 +63,10 @@ function CaseCard({active}) {
   return <aside className="case-card" aria-label="Example shared case">
     <div className="case-card-head"><span><Icon name="cross" size={17}/> Shared case</span><small>Example</small></div>
     <div className="case-update" key={active}><span className="case-status"><i/>{label}</span><strong>{value}</strong><p>{description}</p></div>
+    <div className="case-task-list" key={`tasks-${active}`}>
+      <h4>Completed in this example</h4>
+      <ul>{completedTasks[active].map(task => <li key={task}><span><Icon name="check" size={14}/></span>{task}</li>)}</ul>
+    </div>
     <div className="case-card-foot"><span>Pickup</span><strong>Bandra West</strong></div>
   </aside>;
 }
